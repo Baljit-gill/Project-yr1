@@ -1,0 +1,41 @@
+EventID,EventName,Category,Date,Time,Location,Capacity,AvailableSpaces,Fee,Organiser,Description
+E001,Python Basics Workshop,Academic,20/11/2026,10:00,Newton Building,50,50,0,School of Science,Introduction to Python programming
+E002,Web Development Bootcamp,Academic,22/11/2026,14:00,Computing Lab A,40,40,10,Computing Society,Learn HTML CSS and JavaScript
+E003,AI and Future Careers,Careers,25/11/2026,13:00,Conference Room 1,80,80,0,Careers Team,Industry talk on AI careers
+E004,CV Writing Workshop,Careers,28/11/2026,11:00,Employability Hub,60,60,0,Careers Team,Improve your CV writing skills
+E005,Cyber Security Seminar,Academic,01/12/2026,15:00,Newton Lecture Theatre,100,100,5,Computing Department,Latest trends in cyber security
+E006,Badminton Tournament,Sports,03/12/2026,09:00,Sports Hall,30,0,3,Sports Union,Inter-student badminton competition
+E007,Football Trials,Sports,05/12/2026,16:00,Main Sports Ground,50,50,0,Sports Union,Join the university football team
+E008,Basketball Competition,Sports,08/12/2026,12:00,Sports Hall,40,40,2,Sports Union,Annual basketball challenge
+E009,Christmas Social,Social,10/12/2026,18:00,Student Union,120,120,8,Student Union,End of term celebration
+E010,Board Games Night,Social,12/12/2026,17:00,Student Lounge,60,60,0,Student Union,Social games evening
+E011,Photography Workshop,Workshop,15/12/2026,10:00,Arts Building,25,0,5,Photography Club,Basics of digital photography
+E012,Data Analysis with Python,Academic,08/01/2027,13:00,Computing Lab B,45,45,10,School of Science,Introduction to data analysis
+E013,Machine Learning Basics,Academic,10/01/2027,10:00,Computing Lab A,40,3,10,School of Science,Learn machine learning concepts
+E014,LinkedIn Profile Building,Careers,12/01/2027,14:00,Employability Hub,50,50,0,Careers Team,Build a professional online presence
+E015,Graduate Assessment Centre,Careers,15/01/2027,10:00,Conference Room 2,35,1,0,Careers Team,Prepare for graduate recruitment
+E016,Tennis Tournament,Sports,18/01/2027,09:00,Tennis Courts,24,0,4,Sports Union,Student tennis competition
+E017,Yoga Session,Sports,19/01/2027,18:00,Fitness Studio,30,30,2,Sports Union,Relaxation and wellbeing session
+E018,Movie Night,Social,20/01/2027,19:00,Student Union,100,100,3,Film Society,Popular movie screening
+E019,International Students Meet,Social,22/01/2027,17:00,Global Lounge,80,80,0,International Office,Networking event
+E020,Creative Writing Workshop,Workshop,25/01/2027,14:00,Library Seminar Room,20,2,0,English Society,Develop creative writing skills
+E021,Public Speaking Workshop,Workshop,27/01/2027,11:00,Conference Room 3,25,25,5,Debating Society,Improve presentation skills
+E022,Cloud Computing Seminar,Academic,30/01/2027,15:00,Newton Lecture Theatre,90,90,5,Computing Department,Introduction to cloud technologies
+E023,Networking Fundamentals,Academic,02/02/2027,10:00,Computing Lab C,35,35,0,School of Science,Computer networking concepts
+E024,Mock Interviews,Careers,04/02/2027,09:00,Employability Hub,40,40,0,Careers Team,Practice job interviews
+E025,Entrepreneurship Talk,Careers,06/02/2027,13:00,Business Building,70,70,0,Business School,Starting your own business
+E026,Table Tennis Challenge,Sports,08/02/2027,12:00,Sports Hall,32,32,2,Sports Union,Competitive table tennis
+E027,Charity Fun Run,Sports,10/02/2027,09:00,University Campus,150,150,5,Sports Union,Fundraising sports event
+E028,Valentines Social,Social,12/02/2027,18:00,Student Union,120,120,5,Student Union,Social networking event
+E029,Cultural Festival,Social,15/02/2027,12:00,Central Plaza,200,200,0,International Office,Celebration of cultures
+E030,Graphic Design Workshop,Workshop,18/02/2027,10:00,Arts Building,25,25,5,Design Society,Introduction to graphic design
+E031,Mobile App Development,Academic,20/02/2027,13:00,Computing Lab A,40,40,10,Computing Department,Create Android applications
+E032,Research Skills Session,Academic,22/02/2027,10:00,Library Seminar Room,50,50,0,Library Services,Academic research techniques
+E033,Graduate Jobs Fair,Careers,25/02/2027,11:00,Conference Centre,300,300,0,Careers Team,Meet graduate recruiters
+E034,Leadership Workshop,Careers,27/02/2027,14:00,Business Building,45,45,5,Business School,Develop leadership skills
+E035,Swimming Gala,Sports,01/03/2027,09:00,Swimming Pool,40,40,3,Sports Union,Competitive swimming event
+E036,Music Night,Social,04/03/2027,19:00,Student Union,150,150,5,Music Society,Live music performances
+E037,Volunteer Fair,Social,06/03/2027,12:00,Conference Centre,100,100,0,Volunteering Team,Community engagement opportunities
+E038,Robotics Workshop,Workshop,08/03/2027,10:00,Engineering Lab,30,30,10,Robotics Society,Build simple robots
+E039,Game Development Workshop,Workshop,10/03/2027,14:00,Computing Lab B,35,35,10,Computing Society,Create simple games
+E040,Final Year Project Showcase,Academic,12/03/2027,10:00,Exhibition Hall,250,250,0,School of Science,Student project exhibition

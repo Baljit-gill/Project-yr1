@@ -228,7 +228,79 @@ class LoginWindow:
                 "Error",
                 "Username already exists"
             )
+class BookingManager:
 
+    def __init__(self):
+        self.filename = "bookings.csv"
+
+    def save_booking(self, event, quantity):
+
+        try:
+
+            file_exists = False
+
+            try:
+                with open(self.filename, "r"):
+                    file_exists = True
+            except FileNotFoundError:
+                pass
+
+            with open(
+                self.filename,
+                "a",
+                newline="",
+                encoding="utf-8"
+            ) as file:
+
+                writer = csv.writer(file)
+
+                if not file_exists:
+                    writer.writerow(
+                        [
+                            "EventID",
+                            "EventName",
+                            "Quantity",
+                            "BookedAt"
+                        ]
+                    )
+
+                writer.writerow(
+                    [
+                        event.event_id,
+                        event.name,
+                        quantity,
+                        datetime.now()
+                    ]
+                )
+
+        except Exception as e:
+
+            messagebox.showerror(
+                "Error",
+                str(e)
+            )
+
+    def view_bookings(self):
+
+        bookings = []
+
+        try:
+
+            with open(
+                self.filename,
+                newline="",
+                encoding="utf-8"
+            ) as file:
+
+                reader = csv.DictReader(file)
+
+                for row in reader:
+                    bookings.append(row)
+
+        except FileNotFoundError:
+            pass
+
+        return bookings
 
 # EVENT BOOKING APP
 # This class manages the main event booking system after login.

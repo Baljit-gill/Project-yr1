@@ -4,7 +4,6 @@ import csv
 import os
 from datetime import datetime
 
-
 # EVENT CLASS 
 
 class Event:
@@ -360,19 +359,63 @@ class EventBookingApp:
     # Creates the labels, event list, input field and buttons.
     def create_widgets(self):
 
-        # Displays the application heading and logged-in username.
+        # Main heading
         tk.Label(
             self.root,
             text="University Event Booking System",
             font=("Arial", 20, "bold")
         ).pack(pady=10)
 
+        # Logged-in username
         tk.Label(
             self.root,
             text=f"Logged in as: {self.username}"
         ).pack()
 
-        # Creates a listbox to display available events.
+        # CATEGORY FILTER
+
+        filter_frame = tk.Frame(self.root)
+
+        filter_frame.pack(pady=10)
+
+        tk.Label(
+            filter_frame,
+            text="Category:"
+        ).pack(side=tk.LEFT, padx=5)
+
+        self.category_var = tk.StringVar(
+            value="All"
+        )
+
+        # Gets categories directly from the events
+        categories = sorted({
+            event.category
+            for event in self.events.values()
+        })
+
+        # Category dropdown
+        self.category_box = ttk.Combobox(
+            filter_frame,
+            textvariable=self.category_var,
+            values=["All"] + categories,
+            state="readonly",
+            width=25
+        )
+
+        self.category_box.pack(
+            side=tk.LEFT,
+            padx=5
+        )
+
+        # Filter button
+        tk.Button(
+            filter_frame,
+            text="Filter",
+            command=self.filter_events
+        ).pack(side=tk.LEFT, padx=5)
+
+        # EVENT LIST
+
         self.event_list = tk.Listbox(
             self.root,
             width=120,
@@ -381,7 +424,7 @@ class EventBookingApp:
 
         self.event_list.pack(pady=10)
 
-        # Creates an input field for the number of spaces required.
+        # Number of spaces
         tk.Label(
             self.root,
             text="Number of spaces:"
@@ -393,35 +436,36 @@ class EventBookingApp:
 
         self.quantity_entry.pack()
 
-        # Creates buttons for viewing details, booking and checking bookings.
+        # View event details button
         tk.Button(
             self.root,
             text="View Event Details",
             command=self.view_event
         ).pack(pady=5)
 
+        # Book event button
         tk.Button(
             self.root,
             text="Book Event",
             command=self.book_event
         ).pack(pady=5)
 
+        # My Bookings button
         tk.Button(
             self.root,
             text="My Bookings",
             command=self.show_bookings
         ).pack(pady=5)
-
+        
     # Displays all available events in the listbox.
+
     def load_events_into_listbox(self):
 
-        # Clears the listbox before displaying updated information.
         self.event_list.delete(
             0,
             tk.END
         )
 
-        # Adds each event and its available spaces to the listbox.
         for event in self.events.values():
 
             self.event_list.insert(
@@ -431,6 +475,33 @@ class EventBookingApp:
                 f"({event.available} spaces available)"
             )
 
+    # FILTER EVENTS
+
+    def filter_events(self):
+
+        category = self.category_var.get()
+
+        # Clears the existing event list
+        self.event_list.delete(
+            0,
+            tk.END
+        )
+
+        # Displays only events in the selected category
+        for event in self.events.values():
+
+            if (
+                category == "All"
+                or event.category == category
+            ):
+
+                self.event_list.insert(
+                    tk.END,
+                    f"{event.event_id} - "
+                    f"{event.name} "
+                    f"({event.available} spaces available)"
+                )
+                
     # Identifies which event the user has selected.
     def get_selected_event(self):
 
@@ -468,19 +539,12 @@ class EventBookingApp:
             "Event Details",
             f"""
 Name: {event.name}
-
 Category: {event.category}
-
 Date: {event.date}
-
 Time: {event.time}
-
 Location: {event.location}
-
 Available Spaces: {event.available}
-
 Fee: £{event.fee}
-
 Organiser: {event.organiser}
 
 Description:
@@ -513,11 +577,12 @@ Description:
             return
 
         # Checks whether enough spaces are available for the booking.
-        if quantity > event.available:
+         # Prevents zero or negative quantities
+        if quantity <= 0:
 
             messagebox.showerror(
                 "Error",
-                "Not enough spaces available"
+                "Please enter at least 1 space"
             )
 
             return
